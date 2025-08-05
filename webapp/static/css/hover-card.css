@@ -1,0 +1,559 @@
+/* Hover Card Component Styles */
+/* From Uiverse.io by 00Kubi - Modified for Noticeboard */
+
+.hero-hover-card-container {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.hero-hover-card-title {
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hover-card-container {
+    position: relative;
+    width: 100%;
+    height: 508px;
+    transition: 200ms;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.hover-card-container:active {
+    width: 98%;
+    height: 490px;
+}
+
+.hover-noselect {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.hover-card {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    transition: 700ms;
+    background: linear-gradient(45deg, #1a1a1a, #262626);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.hover-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('/static/img/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+    z-index: -1;
+    border-radius: 20px;
+}
+
+.hover-card:hover::after {
+    opacity: 1;
+}
+
+.hover-card-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hover-prompt {
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    transition: 150ms ease-in-out;
+    position: absolute;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.hover-title {
+    opacity: 0;
+    transition: 150ms ease-in-out;
+    position: absolute;
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    text-align: center;
+    width: 100%;
+    padding-top: 40px;
+    background: linear-gradient(45deg, #ffffff, #00a2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(0, 255, 170, 0.3));
+}
+
+.hover-subtitle {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 4px;
+    transform: translateY(60px);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hover-highlight {
+    color: #00ffaa;
+    margin-left: 5px;
+    background: linear-gradient(90deg, #5c67ff, #ad51ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+.hover-glowing-elements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hover-glow-1,
+.hover-glow-2,
+.hover-glow-3 {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at center,
+        rgba(0, 255, 170, 0.3) 0%,
+        rgba(0, 255, 170, 0) 70%
+    );
+    filter: blur(30px);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.hover-glow-1 {
+    top: -40px;
+    left: -40px;
+}
+.hover-glow-2 {
+    top: 50%;
+    right: -60px;
+    transform: translateY(-50%);
+}
+.hover-glow-3 {
+    bottom: -40px;
+    left: 30%;
+}
+
+.hover-card-particles span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #00ffaa;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* Particle positions */
+.hover-card-particles span:nth-child(1) {
+    --x: 1;
+    --y: -1;
+    top: 40%;
+    left: 20%;
+}
+.hover-card-particles span:nth-child(2) {
+    --x: -1;
+    --y: -1;
+    top: 60%;
+    right: 20%;
+}
+.hover-card-particles span:nth-child(3) {
+    --x: 0.5;
+    --y: 1;
+    top: 20%;
+    left: 40%;
+}
+.hover-card-particles span:nth-child(4) {
+    --x: -0.5;
+    --y: 1;
+    top: 80%;
+    right: 40%;
+}
+.hover-card-particles span:nth-child(5) {
+    --x: 1;
+    --y: 0.5;
+    top: 30%;
+    left: 60%;
+}
+.hover-card-particles span:nth-child(6) {
+    --x: -1;
+    --y: 0.5;
+    top: 70%;
+    right: 60%;
+}
+
+.hover-card::before {
+    content: "";
+    background: radial-gradient(
+        circle at center,
+        rgba(0, 255, 170, 0.1) 0%,
+        rgba(0, 162, 255, 0.05) 50%,
+        transparent 100%
+    );
+    filter: blur(20px);
+    opacity: 0;
+    width: 150%;
+    height: 150%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.15s ease;
+}
+
+.hover-card-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.05) 45%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 55%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    opacity: 0;
+    transition: opacity 150ms;
+}
+
+.hover-cyber-lines span {
+    position: absolute;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(92, 103, 255, 0.2),
+        transparent
+    );
+}
+
+.hover-cyber-lines span:nth-child(1) {
+    top: 20%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: hoverLineGrow 3s linear infinite;
+}
+
+.hover-cyber-lines span:nth-child(2) {
+    top: 40%;
+    right: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: hoverLineGrow 3s linear infinite 1s;
+}
+
+.hover-cyber-lines span:nth-child(3) {
+    top: 60%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: hoverLineGrow 3s linear infinite 2s;
+}
+
+.hover-cyber-lines span:nth-child(4) {
+    top: 80%;
+    right: 0;
+    width: 100%;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: hoverLineGrow 3s linear infinite 1.5s;
+}
+
+.hover-corner-elements span {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 4px solid rgba(92, 103, 255, 0.3);
+}
+
+.hover-corner-elements span:nth-child(1) {
+    top: 20px;
+    left: 20px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.hover-corner-elements span:nth-child(2) {
+    top: 20px;
+    right: 20px;
+    border-left: 0;
+    border-bottom: 0;
+}
+
+.hover-corner-elements span:nth-child(3) {
+    bottom: 20px;
+    left: 20px;
+    border-right: 0;
+    border-top: 0;
+}
+
+.hover-corner-elements span:nth-child(4) {
+    bottom: 20px;
+    right: 20px;
+    border-left: 0;
+    border-top: 0;
+}
+
+.hover-scan-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(92, 103, 255, 0.1),
+        transparent
+    );
+    transform: translateY(-100%);
+    animation: hoverScanMove 2s linear infinite;
+}
+
+@keyframes hoverLineGrow {
+    0% {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+}
+
+@keyframes hoverScanMove {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes hoverParticleFloat {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(var(--x, 0) * 30px), calc(var(--y, 0) * 30px));
+        opacity: 0;
+    }
+}
+
+.hover-canvas {
+    perspective: 800px;
+    inset: 0;
+    z-index: 200;
+    position: absolute;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    gap: 0px 0px;
+    grid-template-areas:
+        "tr-1 tr-2 tr-3 tr-4 tr-5"
+        "tr-6 tr-7 tr-8 tr-9 tr-10"
+        "tr-11 tr-12 tr-13 tr-14 tr-15"
+        "tr-16 tr-17 tr-18 tr-19 tr-20"
+        "tr-21 tr-22 tr-23 tr-24 tr-25";
+}
+
+.hover-tr-1 { grid-area: tr-1; }
+.hover-tr-2 { grid-area: tr-2; }
+.hover-tr-3 { grid-area: tr-3; }
+.hover-tr-4 { grid-area: tr-4; }
+.hover-tr-5 { grid-area: tr-5; }
+.hover-tr-6 { grid-area: tr-6; }
+.hover-tr-7 { grid-area: tr-7; }
+.hover-tr-8 { grid-area: tr-8; }
+.hover-tr-9 { grid-area: tr-9; }
+.hover-tr-10 { grid-area: tr-10; }
+.hover-tr-11 { grid-area: tr-11; }
+.hover-tr-12 { grid-area: tr-12; }
+.hover-tr-13 { grid-area: tr-13; }
+.hover-tr-14 { grid-area: tr-14; }
+.hover-tr-15 { grid-area: tr-15; }
+.hover-tr-16 { grid-area: tr-16; }
+.hover-tr-17 { grid-area: tr-17; }
+.hover-tr-18 { grid-area: tr-18; }
+.hover-tr-19 { grid-area: tr-19; }
+.hover-tr-20 { grid-area: tr-20; }
+.hover-tr-21 { grid-area: tr-21; }
+.hover-tr-22 { grid-area: tr-22; }
+.hover-tr-23 { grid-area: tr-23; }
+.hover-tr-24 { grid-area: tr-24; }
+.hover-tr-25 { grid-area: tr-25; }
+
+.hover-tracker {
+    position: absolute;
+    z-index: 200;
+    width: 100%;
+    height: 100%;
+}
+
+.hover-tracker:hover {
+    cursor: pointer;
+}
+
+.hover-tracker:hover ~ .hover-card .hover-prompt {
+    opacity: 0;
+}
+
+.hover-tracker:hover ~ .hover-card .hover-title {
+    opacity: 1;
+    transform: translateY(-10px);
+}
+
+.hover-tracker:hover ~ .hover-card::after {
+    opacity: 0.8;
+}
+
+.hover-tracker:hover ~ .hover-card .hover-glowing-elements div {
+    opacity: 1;
+}
+
+.hover-tracker:hover ~ .hover-card .hover-card-particles span {
+    animation: hoverParticleFloat 2s infinite;
+}
+
+.hover-tracker:hover ~ .hover-card::before {
+    opacity: 1;
+}
+
+.hover-tracker:hover ~ .hover-card {
+    transition: 150ms;
+    filter: brightness(1.1);
+}
+
+.hover-card-container:hover .hover-card::before {
+    transition: 100ms;
+    content: "";
+    opacity: 80%;
+}
+
+.hover-card:hover .hover-card-glare {
+    opacity: 1;
+}
+
+.hover-corner-elements span {
+    transition: all 0.15s ease;
+}
+
+.hover-card:hover .hover-corner-elements span {
+    border-color: rgba(92, 103, 255, 0.8);
+    box-shadow: 0 0 10px rgba(92, 103, 255, 0.5);
+}
+
+/* 3D Transform Effects */
+.hover-tr-1:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(1deg) rotateY(-0.5deg) rotateZ(0deg); }
+.hover-tr-2:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(1deg) rotateY(-0.25deg) rotateZ(0deg); }
+.hover-tr-3:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(1deg) rotateY(0deg) rotateZ(0deg); }
+.hover-tr-4:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(1deg) rotateY(0.25deg) rotateZ(0deg); }
+.hover-tr-5:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(1deg) rotateY(0.5deg) rotateZ(0deg); }
+.hover-tr-6:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0.5deg) rotateY(-0.5deg) rotateZ(0deg); }
+.hover-tr-7:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0.5deg) rotateY(-0.25deg) rotateZ(0deg); }
+.hover-tr-8:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0.5deg) rotateY(0deg) rotateZ(0deg); }
+.hover-tr-9:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0.5deg) rotateY(0.25deg) rotateZ(0deg); }
+.hover-tr-10:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0.5deg) rotateY(0.5deg) rotateZ(0deg); }
+.hover-tr-11:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0deg) rotateY(-0.5deg) rotateZ(0deg); }
+.hover-tr-12:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0deg) rotateY(-0.25deg) rotateZ(0deg); }
+.hover-tr-13:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+.hover-tr-14:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0deg) rotateY(0.25deg) rotateZ(0deg); }
+.hover-tr-15:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(0deg) rotateY(0.5deg) rotateZ(0deg); }
+.hover-tr-16:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-0.5deg) rotateY(-0.5deg) rotateZ(0deg); }
+.hover-tr-17:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-0.5deg) rotateY(-0.25deg) rotateZ(0deg); }
+.hover-tr-18:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-0.5deg) rotateY(0deg) rotateZ(0deg); }
+.hover-tr-19:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-0.5deg) rotateY(0.25deg) rotateZ(0deg); }
+.hover-tr-20:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-0.5deg) rotateY(0.5deg) rotateZ(0deg); }
+.hover-tr-21:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-1deg) rotateY(-0.5deg) rotateZ(0deg); }
+.hover-tr-22:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-1deg) rotateY(-0.25deg) rotateZ(0deg); }
+.hover-tr-23:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-1deg) rotateY(0deg) rotateZ(0deg); }
+.hover-tr-24:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-1deg) rotateY(0.25deg) rotateZ(0deg); }
+.hover-tr-25:hover ~ .hover-card { transition: 400ms ease-in-out; transform: rotateX(-1deg) rotateY(0.5deg) rotateZ(0deg); }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-hover-card-title { font-size: 2rem; }
+    .hover-card-container { width: 95%; height: 400px; }
+    .hover-title { font-size: 40px; }
+    .hover-prompt { font-size: 24px; }
+    .hover-subtitle { font-size: 18px; }
+    .hover-card::after {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-hover-card-title { font-size: 1.8rem; }
+    .hover-card-container { width: 98%; height: 350px; }
+    .hover-title { font-size: 32px; }
+    .hover-prompt { font-size: 20px; }
+    .hover-subtitle { font-size: 16px; }
+    .hover-card::after {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+.txt {
+  position: relative;
+  font-family: sans-serif;
+  font-size: 1em;
+  letter-spacing: 4px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #fff 10%, #4d4d4d 20%);
+  background-repeat: no-repeat;
+  background-size: 80%;
+  animation: animate 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0);
+}
+
+@keyframes animate {
+  0% {
+    background-position: -500%;
+  }
+  100% {
+    background-position: 500%;
+  }
+} 
